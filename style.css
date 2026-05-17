@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #0f0f0f;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* GRID RESPONSIVE */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 25px;
+    max-width: 500px;
+    margin: auto;
+}
+
+/* BASE BUTTON */
+.pad {
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: all 0.15s ease;
+
+    box-shadow: 
+        6px 6px 15px #0a0a0a,
+        -6px -6px 15px #2a2a2a;
+}
+
+/* LABEL */
+.label {
+    pointer-events: none;
+}
+
+/* COLORI SPECIFICI */
+
+.buzzer {
+    background: linear-gradient(145deg, #ff3b3b, #cc0000);
+}
+
+.golden {
+    background: linear-gradient(145deg, #ffd700, #bfa100);
+    color: black;
+}
+
+.applause {
+    background: linear-gradient(145deg, #3b82f6, #1e40af);
+}
+
+.fail {
+    background: linear-gradient(145deg, #6b21a8, #3b0764);
+}
+
+/* HOVER */
+.pad:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+/* CLICK */
+.pad:active,
+.pad.active {
+    transform: translateY(2px) scale(0.96);
+    box-shadow: 
+        inset 5px 5px 10px rgba(0,0,0,0.4),
+        inset -5px -5px 10px rgba(255,255,255,0.05);
+}
+
+/* EFFETTO GLOW */
+.pad.active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .pad {
+        font-size: 14px;
+        border-radius: 15px;
+    }
+}
